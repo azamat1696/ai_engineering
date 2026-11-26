@@ -7,6 +7,8 @@ import dotenv
 import os
 from openai import OpenAI
 import tiktoken
+from transformers import AutoTokenizer
+import time
 
 dotenv.load_dotenv()
 
@@ -56,29 +58,46 @@ class ChatBot:
         self.messages.append({"role": "user", "content": message})
         response = self.client.chat.completions.create(
             model="openai/gpt-oss-20b",
-            messages=self.messages
+            messages=self.messages,
+            stream=True,
         )
-        response_message = response.choices[0].message.content
-        self.messages.append(
-            {"role": "assistant", "content": response_message})
-        self.total_tokens += response.usage.total_tokens
-        self.input_tokens += response.usage.prompt_tokens
-        self.output_tokens += response.usage.completion_tokens
-        return response_message
+
+        response_text = ""
+        for chunk in response:
+            if chunk.choices:
+                delta = chunk.choices[0].delta.content
+                if delta:
+                    print(delta, end="", flush=True)
+                    response_text += delta
+                    time.sleep(0.09)  # Add a small delay to simulate streaming
+                if chunk.usage:
+                    self.total_tokens += chunk.usage.total_tokens
+                    self.input_tokens += chunk.usage.prompt_tokens
+                    self.output_tokens += chunk.usage.completion_tokens
+        print()  # Print a newline after the response is complete
+        self.messages.append({"role": "assistant", "content": response_text})
 
     def chat(self):
         print("Welcome to the Chat Bot!")
-        encoding = tiktoken.get_encoding("cl100k_base")
+        encoding = AutoTokenizer.from_pretrained("Qwen/Qwen2.5-7B-Instruct")
         while True:
             user_input = input(
                 'Ask something: (type "q" to quit) ').strip().lower()
             if user_input == "q":
                 print("Exiting the chat bot. Goodbye!")
                 break
-            encoded_input = encoding.encode(user_input)
-            print(f"Input tokens used: {len(encoded_input)}")
-            bot_response = self.bot(user_input)
-            print(bot_response)
+            token_count = len(encoding.encode(user_input))
+
+            if token_count > 10:
+                print(
+                    f"Your input is too long ({token_count} tokens). Please limit your input to 10 tokens.")
+                continue
+
+            if self.total_tokens > 1024:
+                print(
+                    f"Total tokens used ({self.total_tokens}) exceeded the limit of 1024 tokens for today.")
+                break
+            self.bot(user_input)
 
     def report(self):
         for message in self.messages:
