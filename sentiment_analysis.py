@@ -14,7 +14,31 @@ class SentimentAnalyzer:
             {
                 "role": "system",
                 "content": "Classify the sentiment of the given text as "
-                "positive, negative, or neutral. Provide a brief explanation for your classification."
+                "positive, negative, or neutral."
+            },
+            {
+                "role": "user",
+                "content": "I love this product! It's amazing."
+            },
+            {
+                "role": "assistant",
+                "content": "Sentiment: Positive"
+            },
+            {
+                "role": "user",
+                "content": "This is the worst experience I've ever had."
+            },
+            {
+                "role": "assistant",
+                "content": "Sentiment: Negative"
+            },
+            {
+                "role": "user",
+                "content": "The movie was okay, not great but not terrible either."
+            },
+            {
+                "role": "assistant",
+                "content": "Sentiment: Neutral"
             }
         ]
 
