@@ -1,15 +1,16 @@
 import dotenv
 import os
 from openai import OpenAI
+from transformers import pipeline
 
 dotenv.load_dotenv()
 
 
 class SentimentAnalyzer:
     def __init__(self):
-        self.client = OpenAI(api_key=os.getenv("GROQ_API_KEY"),
-                             base_url="https://api.groq.com/openai/v1"
-                             )
+        self.classifier = pipeline(
+            "zero-shot-classification", model="typeform/distilbert-base-uncased-mnli")
+
         self.messages = [
             {
                 "role": "system",
@@ -43,19 +44,9 @@ class SentimentAnalyzer:
         ]
 
     def sentiment_analysis(self, text):
-        self.messages.append({"role": "user", "content": text})
-        response = self.client.chat.completions.create(
-            model="openai/gpt-oss-20b",
-            temperature=0.1,
-            messages=[
-                *self.messages,
-                {
-                    "role": "user",
-                    "content": text
-                }
-            ]
-        )
-        return response.choices[0].message.content
+        labels = ["finance", "health", "sport"]
+        result = self.classifier(text, candidate_labels=labels)
+        return result
 
 
 def main():
