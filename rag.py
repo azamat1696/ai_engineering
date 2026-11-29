@@ -4,6 +4,7 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_chroma import Chroma
 import logging
+import hashlib
 
 logging.getLogger("pypdf").setLevel(logging.ERROR)
 
@@ -14,10 +15,16 @@ model = HuggingFaceEmbeddings(
 
 vectorstore = Chroma(
     collection_name='medical_data',
-    model=model,
+    embedding_function=model,
     persist_directory='./chroma',
     collection_metadata={'hnsw:space': 'cosine'}
 )
+
+
+def generate_id(docs):
+    return [
+        hashlib.md5(doc.page_content.encode()).hexdigest() for doc in docs
+    ]
 
 
 def read_pdf_file(file_name):
@@ -41,12 +48,19 @@ def main():
 
     chunks = splitter.split_documents(docs)
 
-    texts = [chunk.page_content for chunk in chunks]
+    ids = generate_id(chunks)
 
-    vectors = model.embed_documents(texts)
+    # texts = [chunk.page_content for chunk in chunks]
 
-    print(len(vectors))
-    print(vectors[0])
+    # vectors = model.embed_documents(texts)
+
+    # print(len(vectors))
+    # print(vectors[0])
+    vectorstore.add_documents(chunks, ids=ids)
+    all_docs = vectorstore.get()
+
+    print(len(all_docs['documents']))
+    print(all_docs['documents'][0])
 
 
 if __name__ == "__main__":
