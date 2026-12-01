@@ -15,8 +15,12 @@ langchain-core = "*"
 langchain-text-splitters = "*"
 langchain-huggingface = "*"
 langchain-chroma = "*"
+langchain-groq = "*"
+langchain = "*"
+langchain-tavily = "*"
 
 [dev-packages]
+ipykernel = "*"
 
 [requires]
 python_version = "3.12"
