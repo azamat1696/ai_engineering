@@ -18,6 +18,7 @@ langchain-chroma = "*"
 langchain-groq = "*"
 langchain = "*"
 langchain-tavily = "*"
+pydantic = "*"
 
 [dev-packages]
 ipykernel = "*"
