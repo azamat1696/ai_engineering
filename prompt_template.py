@@ -42,7 +42,7 @@ class Agent:
 
         print("Prompt:", response)
         """
-        history = [
+        """history = [
             HumanMessage(content="I am tired"),
             AIMessage(content=">>>Ich bin müde<<<"),
             HumanMessage(content="I hate you"),
@@ -58,22 +58,28 @@ class Agent:
             ]
         )
         """
-            messages = prompt.format_messages(
+        """
+        messages = prompt.format_messages(
             origin="English",
             to="German",
             input="Hello, how are you?",
         )
         """
+        """
+          chain = prompt | self.llm
 
-        chain = prompt | self.llm
-
-        response = chain.invoke({
-            'origin': 'English',
-            'to': 'German',
-            'input': 'Hello, how are you?',
-            'conversation_history': history
-        })
-        print("Response:", response.content)
+            response = chain.invoke({
+                'origin': 'English',
+                'to': 'German',
+                'input': 'Hello, how are you?',
+                'conversation_history': history
+            })
+            print("Response:", response.content)
+        """
+        structured_llm = self.llm.with_structured_output(
+            User, method="json_schema")
+        response = structured_llm.invoke('Elon Reeve Musk (/ˈiːlɒn/ ⓘ EE-lon; born June 28, 1971) is an industrialist. He is the chief executive officer (CEO) and largest shareholder of Tesla and SpaceX and has been the wealthiest person in the world since 2025, briefly becoming the only trillionaire (in terms of US dollars) in June 2026; as of November 2026, Forbes estimates his net worth to be $849.7 billion.')
+        print("Response:", response)
 
 
 def main():
