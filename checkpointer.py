@@ -6,7 +6,7 @@ from langchain.agents import create_agent
 # from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.checkpoint.postgres import PostgresSaver
 import uuid
-from langchain.agents.middleware import SummarizationMiddleware
+from langchain.agents.middleware import SummarizationMiddleware, HumanInTheLoopMiddleware,
 dotenv.load_dotenv()
 
 
