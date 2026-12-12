@@ -1,7 +1,7 @@
 {
     "_meta": {
         "hash": {
-            "sha256": "3e902d4c934c3d89287712396fa01c07c2c25c8bb32acb8ca780f5b26412156a"
+            "sha256": "f4c70d048c42d0f2b25975c3a0d6eaa2266c28c1b2be99c8b02896e88abd1abc"
         },
         "pipfile-spec": 6,
         "requires": {
@@ -816,11 +816,11 @@
         },
         "httpcore2": {
             "hashes": [
-                "sha256:6e41b9eb2ab5ec4a295cdb5aafe829bc927870fea18c08b68a59e38401727486",
-                "sha256:b1214ec379c7f96d8c7c587fb4d7fe13489c399899705c2f2d99a1a1051d3e18"
+                "sha256:102fedc5041ea203b7776445c5a3a41566d8225b030a4bb33cd9c7486645cd5e",
+                "sha256:7efa2a2bb6ee1c499859276252e65083b7ac434f9781a96c9a6d7178b9eec252"
             ],
             "markers": "python_version >= '3.11'",
-            "version": "==2.18.0"
+            "version": "==2.18.1"
         },
         "httptools": {
             "hashes": [
@@ -956,11 +956,11 @@
         },
         "httpx2": {
             "hashes": [
-                "sha256:38208e71fc37da11d103abdcfa47811d3c18eb0f4d1bcab87c7734fc8857e9bf",
-                "sha256:a979cb9e0b67d5de238b5abb039f5342c2501fd2d09772843947ebe7bc699601"
+                "sha256:72412b3d2491b60287ed0d261b197e3b1b884212a2054925cc486a8f3d878372",
+                "sha256:f88c9d269efd0b6ee4a8e646a58d2729e91deca8573c99b735de5c9623cb58d6"
             ],
             "markers": "python_version >= '3.11'",
-            "version": "==2.18.0"
+            "version": "==2.18.1"
         },
         "huggingface-hub": {
             "hashes": [
@@ -1232,12 +1232,12 @@
         },
         "langchain-core": {
             "hashes": [
-                "sha256:7b830cf7df69d154789e3b478d1218499fe13d330962121bbe8401551ddebc77",
-                "sha256:e23990cb49cc5c0a608e635b69c9580f6a8f99dfe3d27e2722fac3e1afe65ff5"
+                "sha256:52d852ce8265d81841e1daf577a641fd39a622f681035f22ce15c76997f17064",
+                "sha256:db029a1725c307cc2f525d03329e1fccec32f347e0293d9ec5afb58b2f123717"
             ],
             "index": "pypi",
             "markers": "python_full_version >= '3.11.0' and python_full_version < '4.0.0'",
-            "version": "==1.9.1"
+            "version": "==1.9.2"
         },
         "langchain-groq": {
             "hashes": [
@@ -1299,6 +1299,15 @@
             "markers": "python_version >= '3.10'",
             "version": "==4.3.2"
         },
+        "langgraph-checkpoint-postgres": {
+            "hashes": [
+                "sha256:77163c33d76c4f4da0362e544ea19350e1acbfd7f612c4152d207af82501aa91",
+                "sha256:d1485fd1d6741fa7dde149a3c8e4373b3cb96c8c46f4140fb907ad79ea8130c3"
+            ],
+            "index": "pypi",
+            "markers": "python_version >= '3.10'",
+            "version": "==3.2.1"
+        },
         "langgraph-prebuilt": {
             "hashes": [
                 "sha256:7b55eb1c2004348b73b9af9e2f81e5f3eda47dcf13d885ccb4195538426c55ce",
@@ -1317,11 +1326,11 @@
         },
         "langsmith": {
             "hashes": [
-                "sha256:1395bd6d9e84aec6746d78ad39a1dd48f4ce3ac405f0fd39ebc012e07bd074fe",
-                "sha256:b6ad9fc5a779f53fcdaea525822f533a4f146f00e2749abf52074a6dd78d63fb"
+                "sha256:16c659a6cb2a22d070f5b9c39c2c2b034f478e9effbbafaae47025d842a4ab6b",
+                "sha256:7058a4a338d97f8a52b1f55e4c8478b1568e6aff5158caaf0497df73f8b64173"
             ],
             "markers": "python_version >= '3.11'",
-            "version": "==0.16.9"
+            "version": "==0.16.10"
         },
         "markdown-it-py": {
             "hashes": [
@@ -2310,6 +2319,22 @@
             ],
             "markers": "python_version >= '3.10'",
             "version": "==7.36.2"
+        },
+        "psycopg": {
+            "hashes": [
+                "sha256:29583a16c32c3472839df753e4297ce1b02511b3b0204d7f8e90c53de6a1d972",
+                "sha256:a0c6910e905c0bf28ece8a5c6374ecacdb21c32938dc376090add4b59b433440"
+            ],
+            "markers": "python_version >= '3.10'",
+            "version": "==3.3.10"
+        },
+        "psycopg-pool": {
+            "hashes": [
+                "sha256:be97c68ac0bf7c9eb95cd9640a5844e0eff3c5151df8805894d8873f30a8cecd",
+                "sha256:ef1db57fb80c10f7a9bd378fc076a528daf16c1bc6175ca2dedf938ccf05b01f"
+            ],
+            "markers": "python_version >= '3.10'",
+            "version": "==3.3.4"
         },
         "pybase64": {
             "hashes": [

@@ -19,6 +19,7 @@ langchain-groq = "*"
 langchain = "*"
 langchain-tavily = "*"
 pydantic = "*"
+langgraph-checkpoint-postgres = "*"
 
 [dev-packages]
 ipykernel = "*"
